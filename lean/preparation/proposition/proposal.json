@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Primes p",
+      "id": "prime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^p - 2",
+      "id": "value",
+      "lean_fragment": "2 ^ p - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "practical",
+      "id": "practical",
+      "lean_fragment": "∃ s : Finset ℕ, s ⊆ m.divisors ∧ ∑ d ∈ s, d = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "primitive practical",
+      "id": "primitive",
+      "lean_fragment": "jacksonPractical m ∧ ∀ q : ℕ, q.Prime → q ^ 2 ∣ m → ¬ jacksonPractical (m / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "infinitely many terms",
+      "id": "unbounded",
+      "lean_fragment": "∀ B : ℕ, ∃ p : ℕ, B < p ∧ jacksonExponent p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24c10efe864fb4c7437290a9728faaf4c58dd75d",
+  "reading": {
+    "en": {
+      "contribution": "This asks whether the stronger condition persists at arbitrarily large prime exponents, including those whose values are squarefree.",
+      "credit": "Frank M Jackson posed this question in the second revision. Zhi-Wei Sun had asked for ordinary practicality. Qwer2077 recorded the stronger statement in Lean. The proposed reduction by para1lel still needs an infinitude result.",
+      "motivation": "At exponent seven the value is practical, yet removing one factor of three leaves another practical number. How often can every such removal destroy practicality?",
+      "statement": "Are there infinitely many primes $p$ for which $2^p-2$ is a primitive practical number?",
+      "title": "Infinitely many primitive practical numbers two below powers of two with prime exponents"
+    },
+    "zh": {
+      "contribution": "问题要求在任意大的范围之外找到符合加强条件的素数指数，也允许对应的数没有平方素因子。",
+      "credit": "Frank M Jackson 在第二版提出这个问题。孙智伟先前问过普通实用数的情形。Qwer2077 用 Lean 记录了加强后的命题。para1lel 提出的归约仍需一个无穷性结论。",
+      "motivation": "指数为七时，所得数是实用数，但把它除以三仍得到实用数。能否无穷多次遇到每种这样的除法都会破坏实用性的情形？",
+      "statement": "是否存在无穷多个素数 $p$，使 $2^p-2$ 为本原实用数？",
+      "title": "有无穷多个素数指数使二的幂减二成为本原实用数吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-005543-9CBF-JacksonPrimitivePracticalPrimeExponents",
+  "review_scope": {
+    "boundary_cases": "Squarefree values qualify when practical. Repeated factors require testing every permitted quotient, even when more than one prime repeats.",
+    "correspondence": {
+      "conclusion": "Qualifying prime exponents exceed every natural bound.",
+      "correspondence": "The sum over a finite subset uses each divisor at most once. The universal test divides by a single copy of each prime whose square divides the value. The exponent predicate includes primality, so subtraction has no truncation at eligible inputs.",
+      "definitions": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+      "hypotheses": "A positive integer $m$ is practical if each integer from $1$ to $m$ is a sum of distinct positive divisors of $m$. It is primitive practical if it is practical and, for each prime $q$ with $q^2\\mid m$, the quotient $m/q$ is not practical. This last condition holds automatically when $m$ is squarefree.",
+      "reviewer": "site-review-sBepKYKc-Kb9a57UHt772N3THf8svpGoqVCeJiUOwyo",
+      "scope": "Squarefree values qualify when practical. Repeated factors require testing every permitted quotient, even when more than one prime repeats.",
+      "source_statement": "Are there infinitely many primes $p$ for which $2^p-2$ is a primitive practical number?"
+    },
+    "dependencies": "Natural powers, prime numbers, positive divisors and sums over finite sets.",
+    "domains": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+    "nonvacuity": "Exponent five gives thirty, as in the example in the entry.",
+    "preparer": "site-publication-24c10efe864fb4c7437290a9728faaf4c58dd75d",
+    "reviewer": "site-review-sBepKYKc-Kb9a57UHt772N3THf8svpGoqVCeJiUOwyo",
+    "source_sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95",
+    "target_digest": "e593010a31425fb57ea1c30fdea547a01abeab4716a46c642813556296a9e761"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frank M Jackson"
+    ],
+    "locator": "Frank M Jackson, OEIS A401476, revision ten, lines five and six, conjecture on the number of qualifying primes.",
+    "path": "README.md",
+    "prior_credit": "Frank M Jackson posed this question in the second revision. Zhi-Wei Sun had asked for ordinary practicality. Qwer2077 recorded the stronger statement in Lean. The proposed reduction by para1lel still needs an infinitude result.",
+    "revision": "24c10efe864fb4c7437290a9728faaf4c58dd75d",
+    "sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95"
+  },
+  "source_digest": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95",
+  "sources": {
+    "README.md": {
+      "sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef jacksonPractical (m : ℕ) : Prop :=\n  0 < m ∧ ∀ t : ℕ, 1 ≤ t → t ≤ m →\n    ∃ s : Finset ℕ, s ⊆ m.divisors ∧ ∑ d ∈ s, d = t\n\ndef jacksonPrimitive (m : ℕ) : Prop :=\n  jacksonPractical m ∧ ∀ q : ℕ, q.Prime → q ^ 2 ∣ m → ¬ jacksonPractical (m / q)\n\ndef jacksonExponent (p : ℕ) : Prop :=\n  p.Prime ∧ jacksonPrimitive (2 ^ p - 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ p : ℕ, B < p ∧ jacksonExponent p\n",
+    "state": "preparing",
+    "target_digest": "e593010a31425fb57ea1c30fdea547a01abeab4716a46c642813556296a9e761"
+  },
+  "target_id": "proposition"
+}
