@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-005543-9CBF-JacksonPrimitivePracticalPrimeExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e593010a31425fb57ea1c30fdea547a01abeab4716a46c642813556296a9e761",
+      "source": {
+        "revision": "24c10efe864fb4c7437290a9728faaf4c58dd75d",
+        "path": "README.md",
+        "sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95",
+        "authors": [
+          "Frank M Jackson"
+        ],
+        "locator": "Frank M Jackson, OEIS A401476, revision ten, lines five and six, conjecture on the number of qualifying primes.",
+        "prior_credit": "Frank M Jackson posed this question in the second revision. Zhi-Wei Sun had asked for ordinary practicality. Qwer2077 recorded the stronger statement in Lean. The proposed reduction by para1lel still needs an infinitude result."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many primes $p$ for which $2^p-2$ is a primitive practical number?",
+          "title": "Infinitely many primitive practical numbers two below powers of two with prime exponents",
+          "value": "This asks whether the stronger condition persists at arbitrarily large prime exponents, including those whose values are squarefree."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个素数 $p$，使 $2^p-2$ 为本原实用数？",
+          "title": "有无穷多个素数指数使二的幂减二成为本原实用数吗",
+          "value": "问题要求在任意大的范围之外找到符合加强条件的素数指数，也允许对应的数没有平方素因子。"
+        }
+      }
+    }
+  }
 }
