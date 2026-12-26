@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one do not qualify, and two is allowed as the smallest prime.",
+      "clause": "prime",
+      "conclusion": "Only prime exponents can satisfy the qualifying predicate, as in the source name.",
+      "definitions": "Nat.Prime is ordinary positive natural primality, which excludes zero and one.",
+      "dependencies": "The target uses the standard natural primality predicate from Mathlib.",
+      "hypotheses": "Primality is conjoined with primitive practicality as a separate requirement.",
+      "nonvacuity": "The exponent two gives two, which is practical and squarefree.",
+      "quantifiers": "The exponent ranges over natural numbers and qualification requires Nat.Prime of that exponent.",
+      "scope_and_credit": "The prime restriction is from Jackson’s A401476 revision ten, line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three prime exponents give the three values two, six, and thirty.",
+      "clause": "value",
+      "conclusion": "The primality and practical-number conditions attach to the exponent and the corresponding value respectively.",
+      "definitions": "The value is the power of two at that exponent minus the natural number two.",
+      "dependencies": "Standard natural exponentiation and subtraction suffice with the prime lower bound.",
+      "hypotheses": "A prime exponent is at least two, so the natural subtraction is exact.",
+      "nonvacuity": "The exponent five gives thirty, the value in Jackson’s explicit example.",
+      "quantifiers": "Each qualifying prime exponent specifies one natural value with no choices.",
+      "scope_and_credit": "The expression comes from Jackson’s A401476 lines five and ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to two the singleton subsets containing one or two realize the whole required range.",
+      "clause": "practical",
+      "conclusion": "The conclusion for every t is a representation by distinct positive divisors of m.",
+      "definitions": "A finite subset of positive divisors uses each divisor at most once and has sum t.",
+      "dependencies": "Nat.divisors and Finset.sum implement the positive divisor set and its finite subset sums.",
+      "hypotheses": "Positivity of m is required. Zero need not be tested because the empty subset realizes it.",
+      "nonvacuity": "The example at m equal to thirty was checked independently in Lean by enumerating divisor subsets.",
+      "quantifiers": "The condition quantifies over all natural t from one through the positive input m.",
+      "scope_and_credit": "A005153 revision 300 line six and Qwer2077’s pinned Lean definition agree with this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Squarefree thirty passes vacuously, while practical 126 fails because 126 divided by three gives practical 42.",
+      "clause": "primitive",
+      "conclusion": "The input remains eligible only if none of the tested quotients is practical.",
+      "definitions": "Deleting a copy of q uses exact natural division and the same practical-number predicate.",
+      "dependencies": "The definition depends on the practical predicate, standard primality and natural divisibility.",
+      "hypotheses": "A prime with multiplicity one requires no test. A repeated prime gives a positive quotient.",
+      "nonvacuity": "Thirty is practical and squarefree, so the stronger predicate has independently checked examples.",
+      "quantifiers": "The condition checks every prime q whose square divides the positive practical input.",
+      "scope_and_credit": "A267124 revision 81 line five and Qwer2077’s pinned IsPrimitivePractical definition supply the repeated prime test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking B equal to 1697 requires a value outside the whole printed exponent list.",
+      "clause": "unbounded",
+      "conclusion": "Unboundedness resolves infinitude of the exponents. The strictly increasing power expression makes the value-set formulation equivalent.",
+      "definitions": "A subset of the natural numbers is infinite exactly when it is unbounded above.",
+      "dependencies": "The pinned open-math-agents reduction retains the H2 infinitude assumption for certified exponents.",
+      "hypotheses": "No extra bound or squarefreeness assumption is imposed on the qualifying exponents.",
+      "nonvacuity": "Eligible exponent five shows the predicate is inhabited but does not imply unboundedness.",
+      "quantifiers": "For each natural bound B the statement requires an eligible prime exponent p strictly above B.",
+      "scope_and_credit": "Jackson posed the primitive version in revision two. Qwer2077’s formulation and the weaker ordinary-practicality result have separate credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2eb02f881e9e3fcf7033c879ca108b069ced029be0868b61a9cfb400b136d141",
+  "repository": "lean4human/L4H-20261226-005543-9CBF-JacksonPrimitivePracticalPrimeExponents",
+  "reviewer_operation": "site-review-sBepKYKc-Kb9a57UHt772N3THf8svpGoqVCeJiUOwyo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A401476 conjecture appears in Jackson’s revision two and is repeated in line six of revision ten. The Lean target uses unboundedness of the exact qualifying exponents. Qwer2077’s conjecture formulation has an unfilled proof, and the cited reduction assumes H2. The associated A294200 proof of ordinary practicality omits the deletion test. For instance 126 at exponent seven is practical, but its quotient 42 remains practical. This leaves the stronger infinitude target distinct.",
+  "source_digest": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95",
+  "target_id": "proposition"
+}

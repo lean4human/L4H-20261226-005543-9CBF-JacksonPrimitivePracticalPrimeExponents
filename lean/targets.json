@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e593010a31425fb57ea1c30fdea547a01abeab4716a46c642813556296a9e761",
-      "source": {
-        "revision": "24c10efe864fb4c7437290a9728faaf4c58dd75d",
-        "path": "README.md",
-        "sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95",
-        "authors": [
-          "Frank M Jackson"
-        ],
-        "locator": "Frank M Jackson, OEIS A401476, revision ten, lines five and six, conjecture on the number of qualifying primes.",
-        "prior_credit": "Frank M Jackson posed this question in the second revision. Zhi-Wei Sun had asked for ordinary practicality. Qwer2077 recorded the stronger statement in Lean. The proposed reduction by para1lel still needs an infinitude result."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many primes $p$ for which $2^p-2$ is a primitive practical number?",
@@ -35,7 +23,43 @@
           "title": "有无穷多个素数指数使二的幂减二成为本原实用数吗",
           "value": "问题要求在任意大的范围之外找到符合加强条件的素数指数，也允许对应的数没有平方素因子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Squarefree values qualify when practical. Repeated factors require testing every permitted quotient, even when more than one prime repeats.",
+        "correspondence": {
+          "conclusion": "Qualifying prime exponents exceed every natural bound.",
+          "correspondence": "The sum over a finite subset uses each divisor at most once. The universal test divides by a single copy of each prime whose square divides the value. The exponent predicate includes primality, so subtraction has no truncation at eligible inputs.",
+          "definitions": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+          "hypotheses": "A positive integer $m$ is practical if each integer from $1$ to $m$ is a sum of distinct positive divisors of $m$. It is primitive practical if it is practical and, for each prime $q$ with $q^2\\mid m$, the quotient $m/q$ is not practical. This last condition holds automatically when $m$ is squarefree.",
+          "reviewer": "site-review-sBepKYKc-Kb9a57UHt772N3THf8svpGoqVCeJiUOwyo",
+          "scope": "Squarefree values qualify when practical. Repeated factors require testing every permitted quotient, even when more than one prime repeats.",
+          "source_statement": "Are there infinitely many primes $p$ for which $2^p-2$ is a primitive practical number?"
+        },
+        "dependencies": "Natural powers, prime numbers, positive divisors and sums over finite sets.",
+        "domains": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+        "evidence": {
+          "audit_sha256": "e809066e9aca25578bd888a4e779cae5088624c8ca76151585ee67946b6decc9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2eb02f881e9e3fcf7033c879ca108b069ced029be0868b61a9cfb400b136d141"
+        },
+        "nonvacuity": "Exponent five gives thirty, as in the example in the entry.",
+        "preparer": "site-publication-24c10efe864fb4c7437290a9728faaf4c58dd75d",
+        "reviewer": "site-review-sBepKYKc-Kb9a57UHt772N3THf8svpGoqVCeJiUOwyo",
+        "source_sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95",
+        "target_digest": "e593010a31425fb57ea1c30fdea547a01abeab4716a46c642813556296a9e761"
+      },
+      "source": {
+        "authors": [
+          "Frank M Jackson"
+        ],
+        "locator": "Frank M Jackson, OEIS A401476, revision ten, lines five and six, conjecture on the number of qualifying primes.",
+        "path": "README.md",
+        "prior_credit": "Frank M Jackson posed this question in the second revision. Zhi-Wei Sun had asked for ordinary practicality. Qwer2077 recorded the stronger statement in Lean. The proposed reduction by para1lel still needs an infinitude result.",
+        "revision": "24c10efe864fb4c7437290a9728faaf4c58dd75d",
+        "sha256": "fe5695fb50b3e6354d0b710ea8761cab125a94e8296f8ca918151a7bcec36b95"
+      },
+      "state": "ready",
+      "target_digest": "e593010a31425fb57ea1c30fdea547a01abeab4716a46c642813556296a9e761"
     }
   }
 }
